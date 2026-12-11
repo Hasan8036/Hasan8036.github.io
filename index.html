@@ -157,6 +157,28 @@
     animation:pulse 1.8s infinite;}
   @keyframes pulse{50%{opacity:.25;}}
 
+  /* ---------- PROJECTS ---------- */
+  .proj-intro{color:var(--ash);max-width:60ch;font-size:16px;margin:-18px 0 44px;}
+  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px;}
+  @media(max-width:900px){.proj-grid{grid-template-columns:1fr;}}
+  .proj{display:flex;flex-direction:column;border-top:1px solid var(--line);padding:34px 0 38px;
+    transition:border-color .4s,padding-left .6s var(--ease);}
+  .proj:hover{border-color:var(--signal);padding-left:14px;}
+  .proj .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;color:var(--ash);}
+  .proj .top .kind{color:var(--signal);}
+  .proj h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;
+    font-size:clamp(26px,3vw,38px);letter-spacing:-0.03em;line-height:1.05;margin-top:14px;
+    transition:color .4s;}
+  .proj:hover h3{color:var(--signal);}
+  .proj .desc{color:var(--ash);font-size:15px;margin-top:12px;max-width:52ch;}
+  .proj .desc strong{color:var(--snow);font-weight:500;}
+  .proj .tags{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;}
+  .proj .tags b{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;
+    text-transform:uppercase;font-weight:400;color:var(--ash);
+    border:1px solid var(--line);border-radius:100px;padding:5px 12px;}
+  .proj .go{margin-top:auto;padding-top:20px;color:var(--snow);}
+  .proj:hover .go{color:var(--signal);}
+
   /* ---------- EDUCATION + FOCUS ---------- */
   .split{display:grid;grid-template-columns:1fr 1fr;gap:70px;}
   @media(max-width:900px){.split{grid-template-columns:1fr;gap:56px;}}
@@ -251,6 +273,7 @@
     <nav class="mono">
       <a href="#about">About</a>
       <a href="#ventures">Ventures</a>
+      <a href="#projects">Projects</a>
       <a href="#background">Background</a>
       <a href="#life">Off the clock</a>
       <a href="#contact">Contact</a>
@@ -370,6 +393,98 @@
         <div class="tags">
           <b>Founder</b><b>Marketplace</b><b>Travel</b><b>Ops</b>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="blk" id="projects">
+    <div class="wrap">
+      <div class="sec-label mono">Selected projects — code on GitHub</div>
+      <p class="proj-intro fade">
+        Analytics and engineering work from McGill, LUMS and the family hospital.
+        Each one starts from a business question and ends in something someone can act on.
+      </p>
+      <div class="proj-grid">
+
+        <a class="proj fade" href="https://github.com/Hasan8036/sitescore" target="_blank" rel="noopener">
+          <div class="top mono"><span class="kind">Business analytics</span><span>01</span></div>
+          <h3>SiteScore</h3>
+          <p class="desc">
+            Can a restaurant founder see closure risk before signing a lease? An
+            interpretable logistic regression on <strong>52,268 restaurants</strong>
+            across 11 metro areas (Yelp Open Dataset). Chains have
+            <strong>64% lower odds</strong> of closing; doubling nearby restaurants
+            raises the odds 12%.
+          </p>
+          <div class="tags"><b>Logistic regression</b><b>Python</b><b>Team project</b></div>
+          <span class="go mono">View project ↗</span>
+        </a>
+
+        <a class="proj fade" href="https://github.com/Hasan8036/used-car-prices-ml-causal" target="_blank" rel="noopener">
+          <div class="top mono"><span class="kind">ML + causal inference</span><span>02</span></div>
+          <h3>Used car prices</h3>
+          <p class="desc">
+            Prices 50,000 used-car sales with a tuned Random Forest
+            (<strong>R² 0.998</strong>), then asks what high mileage actually
+            <em>causes</em>: about <strong>−4,000 per car</strong> once age is
+            accounted for. Two-thirds of the naive gap was really age.
+          </p>
+          <div class="tags"><b>scikit-learn</b><b>DoWhy</b><b>CausalML</b></div>
+          <span class="go mono">View project ↗</span>
+        </a>
+
+        <a class="proj fade" href="https://github.com/Hasan8036/hospital-management-sys" target="_blank" rel="noopener">
+          <div class="top mono"><span class="kind">Digital transformation</span><span>03</span></div>
+          <h3>Family Care room system</h3>
+          <p class="desc">
+            Room management for the private ward at Family Care Hospital, Attock:
+            live room status, admissions and discharges, a readiness checklist
+            after every discharge, and an <strong>analytics dashboard</strong>
+            with role-based access for admin and reception.
+          </p>
+          <div class="tags"><b>React</b><b>Firebase</b><b>Client build</b></div>
+          <span class="go mono">View project ↗</span>
+        </a>
+
+        <a class="proj fade" href="https://github.com/JustJay7/olist-late-delivery-mlops" target="_blank" rel="noopener">
+          <div class="top mono"><span class="kind">MLOps</span><span>04</span></div>
+          <h3>Olist late-delivery risk</h3>
+          <p class="desc">
+            A team MLOps system that flags e-commerce orders likely to arrive late,
+            at the moment they are approved. My part: the <strong>traffic
+            simulator</strong> and a <strong>drift demo</strong> that resamples
+            real orders so the labels stay valid.
+          </p>
+          <div class="tags"><b>MLOps</b><b>Python</b><b>Team project</b></div>
+          <span class="go mono">View project ↗</span>
+        </a>
+
+        <a class="proj fade" href="https://github.com/Hasan8036/ct-scan-classifier-pytorch" target="_blank" rel="noopener">
+          <div class="top mono"><span class="kind">Deep learning</span><span>05</span></div>
+          <h3>Head CT scan classifier</h3>
+          <p class="desc">
+            A PyTorch neural network that sorts 8,580 head CT scans into healthy or
+            infected, reaching <strong>97.7% test accuracy</strong>, with the
+            trade-off between missed infections and false alarms laid out.
+          </p>
+          <div class="tags"><b>PyTorch</b><b>Computer vision</b></div>
+          <span class="go mono">View project ↗</span>
+        </a>
+
+        <a class="proj fade" href="https://github.com/Hasan8036/linear-logistic-regression-from-scratch" target="_blank" rel="noopener">
+          <div class="top mono"><span class="kind">ML fundamentals</span><span>06</span></div>
+          <h3>Regression from scratch</h3>
+          <p class="desc">
+            Linear and multiclass logistic regression written in NumPy, with
+            gradient descent and L2 regularisation, benchmarked against
+            scikit-learn: <strong>R² 0.97</strong>, and 88% classification accuracy
+            against scikit-learn's 90%.
+          </p>
+          <div class="tags"><b>NumPy</b><b>From scratch</b></div>
+          <span class="go mono">View project ↗</span>
+        </a>
+
       </div>
     </div>
   </section>
@@ -532,7 +647,7 @@
       c.style.transform='translate('+cx+'px,'+cy+'px) translate(-50%,-50%)';
       requestAnimationFrame(loop);
     })();
-    document.querySelectorAll('a,.venture,figure,.interest-row b').forEach(function(el){
+    document.querySelectorAll('a,.venture,.proj,figure,.interest-row b').forEach(function(el){
       el.addEventListener('mouseenter',function(){c.classList.add('big');});
       el.addEventListener('mouseleave',function(){c.classList.remove('big');});
     });
